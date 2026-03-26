@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Açaístel App</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#4b007d">
+  <style>
+    :root{
+      --bg:#2b0148;--bg2:#4b007d;--card:#5f0099;--gold:#ffd54a;--text:#fff;--muted:#ead9ff;--line:rgba(255,255,255,.14)
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;min-height:100vh;font-family:Arial,sans-serif;color:var(--text);
+      background:linear-gradient(180deg,var(--bg),#210038)
+    }
+    .wrap{
+      max-width:720px;margin:0 auto;min-height:100vh;padding:18px 16px 32px;display:flex;flex-direction:column
+    }
+    .hero{
+      padding:6px 6px 10px;text-align:center
+    }
+    .hero h1{
+      margin:0;font-size:58px;font-weight:800;line-height:1
+    }
+    .hero h1 span{color:var(--gold)}
+    .hero p{
+      margin:14px auto 0;color:var(--muted);line-height:1.45;font-size:17px;max-width:560px
+    }
+    .stack{
+      margin-top:18px;display:grid;gap:16px
+    }
+    .card{
+      display:block;text-decoration:none;color:inherit;
+      background:linear-gradient(180deg,var(--card),#6d12ad);
+      border:1px solid var(--line);border-radius:28px;padding:22px;
+      box-shadow:0 16px 40px rgba(0,0,0,.24)
+    }
+    .icon{font-size:42px;margin-bottom:10px}
+    .title{font-size:28px;font-weight:800;margin-bottom:8px}
+    .desc{color:var(--muted);font-size:15px;line-height:1.45}
+    .badge{
+      display:inline-block;margin-top:14px;padding:8px 14px;border-radius:999px;
+      background:rgba(255,213,74,.14);border:1px solid rgba(255,213,74,.25);
+      color:var(--gold);font-weight:700;font-size:14px
+    }
+    .footer{
+      margin-top:auto;padding-top:16px;text-align:center;color:var(--muted);font-size:13px
+    }
+    @media (max-width:640px){
+      .wrap{padding:14px 14px 26px}
+      .hero h1{font-size:44px}
+      .hero p{font-size:14px}
+      .card{padding:18px;border-radius:24px}
+      .icon{font-size:34px}
+      .title{font-size:24px}
+      .desc{font-size:14px}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <h1><span>Aça</span>ístel</h1>
+      <p>App integrado com raspadinha, painel de controle, pedidos, caixa diário e estoque.</p>
+    </div>
+
+    <div class="stack">
+      <a class="card" href="raspadinha.html">
+        <div class="icon">🎁</div>
+        <div class="title">Raspadinha</div>
+        <div class="desc">Promoção principal com Firebase e resgate por WhatsApp.</div>
+        <div class="badge">Cliente final</div>
+      </a>
+
+      <a class="card" href="painel-raspadinha.html">
+        <div class="icon">📋</div>
+        <div class="title">Painel da raspadinha</div>
+        <div class="desc">Visualize jogadas, códigos, prêmios e marque resgates.</div>
+        <div class="badge">Admin</div>
+      </a>
+
+      <a class="card" href="pedidos.html">
+        <div class="icon">🛵</div>
+        <div class="title">Painel de pedidos</div>
+        <div class="desc">Pedidos por data, códigos rápidos, busca e integração com estoque.</div>
+        <div class="badge">Operação</div>
+      </a>
+
+      <a class="card" href="caixa.html">
+        <div class="icon">💰</div>
+        <div class="title">Caixa diário</div>
+        <div class="desc">Fechamento, saldo acumulado, período e sincronização dos pedidos pagos.</div>
+        <div class="badge">Financeiro</div>
+      </a>
+
+      <a class="card" href="estoque.html">
+        <div class="icon">📦</div>
+        <div class="title">Estoque</div>
+        <div class="desc">Controle de embalagens, cremes, bases e consumo automático.</div>
+        <div class="badge">Estoque</div>
+      </a>
+    </div>
+
+    <div class="footer">Açaístel • versão organizada no padrão original</div>
+  </div>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+  </script>
+</body>
+</html>

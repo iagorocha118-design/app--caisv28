@@ -1,0 +1,69 @@
+AÇAISTEL APP INTEGRADO V12 AUDITADO
+
+PENTE FINO APLICADO:
+- Mantidos os mesmos arquivos principais
+- Mantidas as mesmas coleções do Firebase:
+  jogadas, config, pedidos, caixa_fechamentos, estoque
+- Mantida a chave antiga de migração do caixa:
+  acaiistel_caixa_diario_v1
+- Abas internas refeitas para abrir um módulo sem fechar o outro
+- Layout do app principal ajustado para celular
+- Caixa, pedidos e estoque compactados para abrir melhor no celular
+- Pedidos seguem arquivados por data e com pesquisa
+- Dados antigos continuam preservados porque as coleções e campos foram mantidos
+
+IMPORTANTE
+Se houver fechamentos antigos só no navegador de um aparelho, use no caixa:
+MIGRAR HISTÓRICO LOCAL
+
+REGRAS DO FIREBASE
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /pedidos/{docId} {
+      allow read: if true;
+      allow create: if true;
+      allow update: if true;
+      allow delete: if false;
+    }
+    match /caixa_fechamentos/{docId} {
+      allow read: if true;
+      allow create: if true;
+      allow update: if true;
+      allow delete: if false;
+    }
+    match /estoque/{docId} {
+      allow read: if true;
+      allow create: if true;
+      allow update: if true;
+      allow delete: if false;
+    }
+    match /jogadas/{docId} {
+      allow read: if true;
+      allow create: if true;
+      allow update: if true;
+      allow delete: if false;
+    }
+    match /config/{docId} {
+      allow read: if true;
+      allow write: if true;
+    }
+  }
+}
+
+
+V13:
+- tela inicial voltou para o padrão em cards, organizada como o modelo antigo
+- restante do app foi mantido
+
+
+V15:
+- corrigido carregamento dos pedidos removendo dependência de orderBy
+- estoque com botão adicionar mais robusto e mensagens de erro mais claras
+- fiado com botão Receber mantido
+
+
+V16:
+- pedidos com campo de data manual
+- estoque com backup local quando o Firebase bloquear a gravação
+- ideal ainda é liberar a coleção estoque nas regras do Firebase
